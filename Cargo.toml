@@ -1,0 +1,22 @@
+[package]
+name = "rust-xp-gpui-kit"
+version = "0.0.1"
+edition = "2024"
+
+[lib]
+doctest = false
+
+[lints.rust]
+unsafe_code = "forbid"
+# unused = { level = "allow", priority = -1 } # For exploratory dev.
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[dependencies]
+# -- Async
+tokio = { version = "1", features = ["full"] }
+
