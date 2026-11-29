@@ -1,15 +1,24 @@
 use gpui::prelude::*;
-use gpui::{App, Application, Context, MouseButton, Pixels, Window, WindowBounds, WindowOptions, div, px, rgb, size};
+use gpui::{App, Application, Context, Pixels, Window, WindowBounds, WindowOptions, div, px, rgb, size};
 use rust_xp_gpui::win::pos_win;
-// use rust_xp_gpui::win::pos_win;
 
 /// (width, height) initial window size
 const WIN_DIM: (Pixels, Pixels) = (px(500.), px(500.));
 
-struct Hello;
+struct Hello {
+	mouse_move_count: u32,
+}
+
+impl Hello {
+	fn new() -> Hello {
+		Hello { mouse_move_count: 0 }
+	}
+}
 
 impl Render for Hello {
-	fn render(&mut self, _win: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
+	fn render(&mut self, _win: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+		let text = format!("Hello, World! {}", self.mouse_move_count);
+
 		div()
 			// -- Layout
 			.size_full()
@@ -21,9 +30,14 @@ impl Render for Hello {
 			.text_color(rgb(0xffffff))
 			.text_xl()
 			// -- Content
-			.child("Hello, World!")
+			.child(text)
 			// -- Behavior (no id needed for raw mouse events)
-			.on_mouse_down(MouseButton::Left, |_evt, _win, _cx| println!("mouse down"))
+			.id("hello")
+			// -- Behavior (no id needed for raw mouse events)
+			.on_mouse_move(cx.listener(|this, _evt, _win, cx| {
+				this.mouse_move_count += 1;
+				cx.notify(); // re-render to show the new count
+			}))
 	}
 }
 
@@ -36,7 +50,7 @@ fn main() {
 				window_bounds: Some(WindowBounds::Windowed(bounds)),
 				..Default::default()
 			},
-			|_win, app| app.new(|_| Hello),
+			|_win, app| app.new(|_| Hello::new()),
 		) {
 			println!("ERROR \n{err}");
 		}
