@@ -33,7 +33,6 @@ impl Render for Hello {
 			.child(text)
 			// -- Behavior (no id needed for raw mouse events)
 			.id("hello")
-			// -- Behavior (no id needed for raw mouse events)
 			.on_mouse_move(cx.listener(|this, _evt, _win, cx| {
 				this.mouse_move_count += 1;
 				cx.notify(); // re-render to show the new count
@@ -55,6 +54,15 @@ fn main() {
 			println!("ERROR \n{err}");
 		}
 
+		// bring the window to the front so the first click isn't swallowed
 		app.activate(true);
+
+		// -- Quit on close
+		app.on_window_closed(|app, _win_id| {
+			if app.windows().is_empty() {
+				app.quit();
+			}
+		})
+		.detach();
 	});
 }
