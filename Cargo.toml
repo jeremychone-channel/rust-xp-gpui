@@ -1,5 +1,5 @@
 [package]
-name = "rust-xp-gpui-kit"
+name = "rust-xp-gpui"
 version = "0.0.1"
 edition = "2024"
 
@@ -10,13 +10,27 @@ doctest = false
 unsafe_code = "forbid"
 # unused = { level = "allow", priority = -1 } # For exploratory dev.
 
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
 [profile.dev]
 debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
 
+[target.'cfg(target_os = "macos")'.dependencies]
+gpui-pre-apple = { version = "=0.3.14", features = ["runtime_shaders"] }
+
 [dependencies]
 # -- Async
 tokio = { version = "1", features = ["full"] }
+# -- UI
+gpui-pre = "=0.3.14"
+gpui-pre-platform = { version = "=0.3.14", features = ["font-kit"] }  # macOS
+gpui-component = "0.11.0"
+palette = "0.7.7"
+# -- Others
+derive_more = { version = "2", features = ["from", "display"] }
 
