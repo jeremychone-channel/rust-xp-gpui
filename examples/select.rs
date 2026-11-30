@@ -55,14 +55,14 @@ impl Render for Hello {
 				div()
 					// -- Layout
 					.flex()
-					.gap_2()
+					.gap_4()
 					// -- Content
-					.child(div().size(rems(16.) / 4.).bg(gpui::red()))
-					.child(div().size_16().bg(gpui::green()))
-					.child(self.new_square(cx, "blue", gpui::blue()))
-					.child(self.new_square(cx, "yellow", gpui::yellow()))
-					.child(self.new_square(cx, "black", gpui::black()))
-					.child(self.new_square(cx, "white", gpui::white())),
+					.child(div().size(rems(16.) / 4.).bg(oklch(0.68, 0.18, 25.))) // red
+					.child(div().size_16().bg(oklch(0.70, 0.16, 145.))) // green
+					.child(self.new_square(cx, "blue", oklch(0.68, 0.16, 255.)))
+					.child(self.new_square(cx, "yellow", oklch(0.66, 0.16, 95.)))
+					.child(self.new_square(cx, "black", oklch(0.3, 0.02, 280.))) // dark slate
+					.child(self.new_square(cx, "white", oklch(0.7, 0.01, 280.))), // soft white
 			)
 	}
 }
@@ -84,10 +84,10 @@ impl Hello {
 			},
 			// soft glow
 			BoxShadow {
-				color: hsla(0., 0., 1., 0.44),
-				offset: point(px(0.), px(6.)),
-				blur_radius: px(20.),
-				spread_radius: px(0.),
+				color: hsla(0., 0., 1., 0.3),
+				offset: point(px(0.), px(0.)),
+				blur_radius: px(4.),
+				spread_radius: px(4.),
 				inset: false,
 			},
 		];
