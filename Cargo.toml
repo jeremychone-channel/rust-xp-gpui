@@ -2,6 +2,7 @@
 name = "rust-xp-gpui"
 version = "0.0.1"
 edition = "2024"
+repository = "https://github.com/jeremychone-channel/rust-xp-gpui"
 
 [lib]
 doctest = false

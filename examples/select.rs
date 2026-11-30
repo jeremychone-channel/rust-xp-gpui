@@ -25,6 +25,7 @@ impl Hello {
 	}
 }
 
+/// Render impl
 impl Render for Hello {
 	fn render(&mut self, _win: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
 		// -- Define text to display
@@ -74,20 +75,20 @@ impl Hello {
 		let selected = self.sel_id.as_ref() == Some(&id); // read state from self
 
 		let shadows = vec![
-			// thin light rim that separates the edge from the black
+			// thin rim: crisp edge on black
 			BoxShadow {
-				color: hsla(0., 0., 1., 0.1),
+				color: hsla(0., 0., 1., 0.2),
 				offset: point(px(0.), px(0.)),
 				blur_radius: px(0.),
 				spread_radius: px(1.),
 				inset: false,
 			},
-			// soft glow
+			// soft glow: wide and faint
 			BoxShadow {
-				color: hsla(0., 0., 1., 0.3),
+				color: hsla(0., 0., 1., 0.33),
 				offset: point(px(0.), px(0.)),
-				blur_radius: px(4.),
-				spread_radius: px(4.),
+				blur_radius: px(12.),
+				spread_radius: px(3.),
 				inset: false,
 			},
 		];
@@ -119,6 +120,7 @@ impl Hello {
 			})
 			// -- Behavior
 			.active(|style| style.shadow(Vec::new())) // pressed style (needs the id)
+			//
 			// cx.listener gives us `this: &mut HelloWorld` when the click happens
 			// (after render, so nothing is leased and updating is safe).
 			.on_click(cx.listener(move |this, _evt, _win, cx| {
